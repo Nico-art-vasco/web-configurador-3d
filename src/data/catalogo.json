@@ -1,0 +1,32 @@
+{
+  "marca": {
+    "nombre": "Nombre de la marca",
+    "whatsapp": "573000000000",
+    "colores": {
+      "fondo": "#F7F4EF",
+      "acento": "#1C1917"
+    }
+  },
+  "productos": [
+    {
+      "id": "bolso-clasico",
+      "nombre": "Bolso Clásico",
+      "categoria": "bolsos",
+      "disponible": true,
+      "medidas": "24 x 16 x 8 cm",
+      "precio_base": 120000,
+      "modelo_glb": "/models/bolso-mvp.glb"
+    }
+  ],
+  "personalizacion": {
+    "cuerinas": [
+      { "id": "negro", "nombre": "Cuerina Negra", "hex": "#1A1A1A", "extra": 0 }
+    ],
+    "herrajes": [
+      { "id": "dorado", "nombre": "Dorado", "hex": "#D4AF37", "metalness": 0.9, "extra": 12000 }
+    ],
+    "taches": [
+      { "id": "ninguno", "nombre": "Sin taches", "visible": false, "extra": 0 }
+    ]
+  }
+}
