@@ -23,7 +23,7 @@ export default function App() {
       />
 
       <main className="flex-1 min-h-[380px]">
-        <Viewer3D cuerina={cuerina} herraje={herraje} tache={tache} />
+        <Viewer3D producto={producto} cuerina={cuerina} herraje={herraje} tache={tache} />
       </main>
 
       <CotizadorPanel
