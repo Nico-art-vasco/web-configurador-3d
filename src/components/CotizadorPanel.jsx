@@ -1,142 +1,142 @@
 import React from 'react'
+import { PERSONALIZACION_3D, buildWhatsAppUrl, formatCOP } from '../data/catalogoAdapter'
 
 export default function CotizadorPanel({
-  marca,
-  producto,
-  personalizacion,
+  modelo3D,
   cuerina,
+  setCuerina,
   herraje,
+  setHerraje,
   tache,
-  onCuerina,
-  onHerraje,
-  onTache,
+  setTache,
 }) {
-  const total =
-    producto.precio_base + (cuerina.extra || 0) + (herraje.extra || 0) + (tache.extra || 0)
+  const permiteCuerina = modelo3D?.permite_color_cuerina !== false
+  const permitePeluche = modelo3D?.permite_peluche !== false && modelo3D?.id !== 'bolso-onyx'
+  const extraCuerina = permiteCuerina ? cuerina?.extra || 0 : 0
+  const extraTache = permitePeluche ? tache?.extra || 0 : 0
+  const extraTotal = extraCuerina + (herraje?.extra || 0) + extraTache
+  const totalEstimado = (modelo3D?.precio_base || 140000) + extraTotal
 
-  const mensaje = encodeURIComponent(
-    `Hola ${marca.nombre}, quiero cotizar/pedir:\n` +
-      `• Modelo: ${producto.nombre} (${producto.medidas})\n` +
-      `• Cuerina: ${cuerina.nombre}\n` +
-      `• Herrajes: ${herraje.nombre}\n` +
-      `• Taches: ${tache.nombre}\n` +
-      `• Total estimado: $${total.toLocaleString('es-CO')}`
-  )
-
-  const whatsappUrl = `https://wa.me/${marca.whatsapp}?text=${mensaje}`
+  const itemCotizacion = {
+    id: modelo3D?.id || 'bolso-onyx',
+    nombre: modelo3D?.nombre || 'BOLSO ONYX',
+    precio: modelo3D?.precio_base || 140000,
+    talla: modelo3D?.medidas || 'Estándar',
+  }
 
   return (
-    <aside className="w-full lg:w-80 shrink-0 border-t lg:border-t-0 lg:border-l border-stone-200 bg-white p-5 flex flex-col justify-between gap-6">
-      <div className="flex flex-col gap-5">
+    <aside className="bg-black text-white rounded-[24px] p-5 border border-white/15 flex flex-col justify-between gap-5">
+      <div className="space-y-5">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-stone-500">Personalización</p>
-          <h2 className="text-lg font-bold text-stone-900 mt-1">{producto.nombre}</h2>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-neutral-400">
+            Configurador 3D · Solo Bolsos
+          </p>
+          <h3 className="font-cataro font-extrabold italic text-2xl uppercase mt-1">
+            {modelo3D?.nombre || 'BOLSO ONYX'}
+          </h3>
+          <p className="text-xs text-neutral-300 mt-1">{modelo3D?.nota}</p>
         </div>
 
-        {/* Cuerina */}
-        <div>
-          <label className="text-xs font-semibold text-stone-700 uppercase tracking-wider">
-            Cuerina
-          </label>
-          <div className="grid grid-cols-1 gap-2 mt-2">
-            {personalizacion.cuerinas.map((item) => {
-              const active = item.id === cuerina.id
-              return (
+        {/* Cuerina (oculto en Sobre Cow) */}
+        {permiteCuerina ? (
+          <div>
+            <p className="text-xs uppercase tracking-wider text-neutral-300 mb-2">Color / Cuerina</p>
+            <div className="grid grid-cols-2 gap-2">
+              {PERSONALIZACION_3D.cuerinas.map((op) => (
                 <button
-                  key={item.id}
-                  onClick={() => onCuerina(item)}
-                  className={`flex items-center justify-between p-2.5 rounded-lg border text-sm cursor-pointer transition ${
-                    active ? 'border-stone-900 bg-stone-50 font-semibold' : 'border-stone-200 hover:border-stone-400'
+                  key={op.id}
+                  type="button"
+                  onClick={() => setCuerina(op)}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs transition ${
+                    cuerina?.id === op.id
+                      ? 'bg-white text-black border-white font-bold'
+                      : 'bg-[#141414] text-white border-white/15 hover:border-white/40'
                   }`}
                 >
-                  <span className="flex items-center gap-2.5">
-                    <span
-                      className="w-5 h-5 rounded-full border border-stone-300"
-                      style={{ backgroundColor: item.hex }}
-                    />
-                    {item.nombre}
-                  </span>
-                  <span className="text-xs text-stone-500">
-                    {item.extra ? `+$${item.extra.toLocaleString('es-CO')}` : 'Incluido'}
-                  </span>
+                  <span
+                    className="w-3.5 h-3.5 rounded-full border border-black/30 shrink-0"
+                    style={{ backgroundColor: op.hex }}
+                  />
+                  <span className="truncate">{op.nombre}</span>
                 </button>
-              )
-            })}
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <p className="text-[11px] text-neutral-400 border border-white/10 rounded-xl px-3 py-2">
+            Acabado fijo en 100% pelo de vaca natural (sin cambio de color).
+          </p>
+        )}
 
         {/* Herrajes */}
         <div>
-          <label className="text-xs font-semibold text-stone-700 uppercase tracking-wider">
-            Herrajes
-          </label>
-          <div className="grid grid-cols-1 gap-2 mt-2">
-            {personalizacion.herrajes.map((item) => {
-              const active = item.id === herraje.id
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => onHerraje(item)}
-                  className={`flex items-center justify-between p-2.5 rounded-lg border text-sm cursor-pointer transition ${
-                    active ? 'border-stone-900 bg-stone-50 font-semibold' : 'border-stone-200 hover:border-stone-400'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <span
-                      className="w-5 h-5 rounded-full border border-stone-300"
-                      style={{ backgroundColor: item.hex }}
-                    />
-                    {item.nombre}
-                  </span>
-                  <span className="text-xs text-stone-500">
-                    {item.extra ? `+$${item.extra.toLocaleString('es-CO')}` : 'Incluido'}
-                  </span>
-                </button>
-              )
-            })}
+          <p className="text-xs uppercase tracking-wider text-neutral-300 mb-2">Herrajes</p>
+          <div className="grid grid-cols-2 gap-2">
+            {PERSONALIZACION_3D.herrajes.map((op) => (
+              <button
+                key={op.id}
+                type="button"
+                onClick={() => setHerraje(op)}
+                className={`px-3 py-2 rounded-xl border text-xs transition ${
+                  herraje?.id === op.id
+                    ? 'bg-white text-black border-white font-bold'
+                    : 'bg-[#141414] text-white border-white/15 hover:border-white/40'
+                }`}
+              >
+                {op.nombre} {op.extra > 0 ? `(+${formatCOP(op.extra)})` : ''}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Taches */}
-        <div>
-          <label className="text-xs font-semibold text-stone-700 uppercase tracking-wider">
-            Taches
-          </label>
-          <div className="grid grid-cols-1 gap-2 mt-2">
-            {personalizacion.taches.map((item) => {
-              const active = item.id === tache.id
-              return (
+        {/* Extra / Correa con peluche (NO disponible en Onyx) */}
+        {permitePeluche ? (
+          <div>
+            <p className="text-xs uppercase tracking-wider text-neutral-300 mb-2">
+              Correa / Acabado Extra
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              {PERSONALIZACION_3D.taches.map((op) => (
                 <button
-                  key={item.id}
-                  onClick={() => onTache(item)}
-                  className={`flex items-center justify-between p-2.5 rounded-lg border text-sm cursor-pointer transition ${
-                    active ? 'border-stone-900 bg-stone-50 font-semibold' : 'border-stone-200 hover:border-stone-400'
+                  key={op.id}
+                  type="button"
+                  onClick={() => setTache(op)}
+                  className={`px-3 py-2 rounded-xl border text-xs transition ${
+                    tache?.id === op.id
+                      ? 'bg-white text-black border-white font-bold'
+                      : 'bg-[#141414] text-white border-white/15 hover:border-white/40'
                   }`}
                 >
-                  <span>{item.nombre}</span>
-                  <span className="text-xs text-stone-500">
-                    {item.extra ? `+$${item.extra.toLocaleString('es-CO')}` : 'Incluido'}
-                  </span>
+                  {op.nombre}
                 </button>
-              )
-            })}
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <p className="text-[11px] text-neutral-400 border border-white/10 rounded-xl px-3 py-2">
+            Correa con peluche no disponible para Bolso Onyx.
+          </p>
+        )}
       </div>
 
-      {/* Total y WhatsApp */}
-      <div className="border-t border-stone-200 pt-4 flex flex-col gap-3">
+      <div className="pt-4 border-t border-white/15 space-y-3">
         <div className="flex items-baseline justify-between">
-          <span className="text-sm text-stone-500">Total estimado</span>
-          <span className="text-2xl font-bold text-stone-900">
-            ${total.toLocaleString('es-CO')}
+          <span className="text-xs uppercase tracking-wider text-neutral-400">Total estimado</span>
+          <span className="font-cataro font-extrabold italic text-2xl">
+            {formatCOP(totalEstimado)}
           </span>
         </div>
+
         <a
-          href={whatsappUrl}
+          href={buildWhatsAppUrl(itemCotizacion, {
+            cuerina: permiteCuerina ? cuerina?.nombre : 'Pelo de vaca natural',
+            herraje: herraje?.nombre,
+            tache: permitePeluche ? tache?.nombre : 'Sin peluche',
+            extraTotal,
+          })}
           target="_blank"
-          rel="noopener noreferrer"
-          className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-center text-sm transition shadow-sm"
+          rel="noreferrer"
+          className="block w-full text-center py-3 rounded-full bg-white text-black text-xs font-extrabold uppercase tracking-widest hover:bg-neutral-200 transition"
         >
           Pedir por WhatsApp
         </a>

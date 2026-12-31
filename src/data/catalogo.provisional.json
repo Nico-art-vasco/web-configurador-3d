@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+       "nombre": {
+        "type": "string",
+        "minLength": 1
+      },
+      "tipo": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "seccion_canva": {
+        "enum": [
+          "Prendas Superiores",
+          "Prendas Inferiores",
+          "Bolsos y Accesorios",
+          "Enterizos"
+        ]
+      },
+        "categoria": {
+        "enum": [
+          "Bolsos",
+          "Chaquetas",
+          "Enterizos",
+          "Pantalones",
+          null
+        ]
+      },
+      "precio": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "moneda": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "color": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "talla": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "material": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "descripcion": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "disponibilidad": {
+        "enum": [
+          "disponible",
+          "bajo_pedido",
+          null
+        ]
+      },
+      "tiene_3d": {
+        "type": "boolean"
+      },
+      "modelo_glb": {
+        "type": [
+          "string",
+          "null"
+        ]
+         },
+      "imagen": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "segundo_video": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "id",
+      "nombre",
+      "tipo",
+      "seccion_canva",
+      "categoria",
+      "precio",
+      "moneda",
+      "color",
+      "talla",
+      "material",
+      "descripcion",
+      "disponibilidad",
+      "tiene_3d",
+      "modelo_glb",
+      "imagen",
+      "segundo_video"
+    ]
+  }
+}

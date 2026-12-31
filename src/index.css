@@ -1,1 +1,517 @@
 @import "tailwindcss";
+
+@theme {
+  --color-cataro-ink: #000000;
+  --color-cataro-paper: #FDFDFD;
+  --color-cataro-gray: #CFCFCF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: #FDFDFD;
+    color: #000000;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+}
+
+/* Tipografías CATARO */
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-script {
+  font-family: "Pinyon Script", cursive;
+}
+
+.font-cataro {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Variables de movimiento */
+
+:root {
+  --cataro-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cataro-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --cataro-reveal-duration: 720ms;
+}
+
+/* Entrada editorial */
+
+@keyframes cataroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cataro-fade-up {
+  animation: cataroFadeUp 650ms var(--cataro-ease) both;
+}
+
+/*
+  El contenido permanece visible por defecto.
+  IntersectionObserver activa reveal-pending únicamente
+  cuando el elemento todavía está fuera de pantalla.
+*/
+
+[data-reveal] {
+  transition:
+    opacity var(--cataro-reveal-duration) var(--cataro-ease),
+    transform var(--cataro-reveal-duration) var(--cataro-ease);
+
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal].reveal-pending {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+[data-reveal="circle"].reveal-pending {
+  transform: translateY(18px) scale(0.94);
+}
+
+[data-reveal="frame"].reveal-pending {
+  transform: translateY(20px) scale(0.985);
+}
+
+[data-reveal].reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Araña */
+
+@keyframes cataroSpiderFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.cataro-spider {
+  animation: cataroSpiderFloat 3.4s ease-in-out infinite;
+}
+
+/* Banda NUEVA COLECCIÓN */
+
+.cataro-collection-band {
+  overflow: hidden;
+  background: #000000;
+  color: #FDFDFD;
+  text-align: center;
+  padding: 8px 12px;
+}
+
+.cataro-collection-line {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  animation: cataroCollectionPulse 4.2s ease-in-out infinite;
+}
+
+.cataro-collection-line:nth-child(1) {
+  --line-opacity: 0.35;
+  animation-delay: -1.4s;
+}
+
+.cataro-collection-line:nth-child(2) {
+  --line-opacity: 0.6;
+  animation-delay: -0.7s;
+}
+
+.cataro-collection-line:nth-child(3) {
+  --line-opacity: 0.9;
+  animation-delay: 0s;
+}
+
+@keyframes cataroCollectionPulse {
+  0%,
+  100% {
+    opacity: var(--line-opacity);
+  }
+
+  50% {
+    opacity: min(1, calc(var(--line-opacity) + 0.12));
+  }
+}
+
+/* Sombras originales */
+
+.cataro-card-shadow {
+  box-shadow: 0 18px 34px -10px rgb(0 0 0 / 42%);
+}
+
+.cataro-pill-shadow {
+  box-shadow: 0 10px 22px -6px rgb(0 0 0 / 38%);
+}
+
+/* Marco de marca */
+
+.cataro-frame-ornate {
+  border: 2px solid rgb(253 253 253 / 85%);
+  outline: 1px solid rgb(253 253 253 / 35%);
+  outline-offset: -8px;
+  border-radius: 28px;
+}
+
+/* Píldoras de navegación */
+
+.cataro-pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000000;
+  color: #FDFDFD;
+
+  transition:
+    transform 350ms var(--cataro-ease),
+    box-shadow 350ms var(--cataro-ease),
+    background-color 250ms ease;
+}
+
+.cataro-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    transparent 15%,
+    rgb(253 253 253 / 10%) 50%,
+    transparent 85%
+  );
+  opacity: 0;
+  transform: translateX(-35%);
+
+  transition:
+    opacity 350ms ease,
+    transform 650ms var(--cataro-ease);
+
+  pointer-events: none;
+}
+
+.cataro-pill[aria-pressed="true"] {
+  outline: 2px solid #000000;
+  outline-offset: 3px;
+  box-shadow: 0 12px 24px -7px rgb(0 0 0 / 50%);
+}
+
+.cataro-pill:active {
+  transform: scale(0.97);
+}
+
+/* Tarjetas */
+
+.cataro-product-card {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #000000;
+  color: #FDFDFD;
+
+  transition:
+    transform 400ms var(--cataro-ease),
+    box-shadow 400ms var(--cataro-ease);
+}
+
+.cataro-product-image {
+  overflow: hidden;
+  background: #CFCFCF;
+}
+
+.cataro-product-image img {
+  transition: transform 700ms var(--cataro-ease);
+}
+
+.cataro-product-card:hover .cataro-product-image img {
+  transform: scale(1.045);
+}
+
+/* Hover solo en dispositivos que lo admiten */
+
+@media (hover: hover) and (pointer: fine) {
+  .cataro-pill:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 28px -8px rgb(0 0 0 / 45%);
+  }
+
+  .cataro-pill:hover::before {
+    opacity: 1;
+    transform: translateX(35%);
+  }
+
+  .cataro-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 38px -12px rgb(0 0 0 / 48%);
+  }
+
+  .cataro-lookbook-button:hover {
+    transform: translateY(-3px) scale(1.035);
+    box-shadow: 0 15px 24px -8px rgb(0 0 0 / 45%);
+  }
+}
+
+/* Lookbook circular */
+
+.cataro-lookbook-button {
+  transition:
+    transform 400ms var(--cataro-ease),
+    box-shadow 400ms var(--cataro-ease);
+}
+
+.cataro-lookbook-button img {
+  transition: transform 650ms var(--cataro-ease);
+}
+
+.cataro-lookbook-button:hover img {
+  transform: scale(1.06);
+}
+
+/* Botones editoriales */
+
+.cataro-action {
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 300ms var(--cataro-ease);
+}
+
+.cataro-action:active {
+  transform: scale(0.97);
+}
+
+.cataro-action:hover {
+  background: #FDFDFD;
+  color: #000000;
+  border-color: #FDFDFD;
+}
+
+/* Filtrado de catálogo */
+
+.cataro-grid {
+  opacity: 1;
+  transform: translateY(0);
+
+  transition:
+    opacity 160ms var(--cataro-smooth),
+    transform 160ms var(--cataro-smooth);
+}
+
+.cataro-grid.is-filtering {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+.cataro-grid-enter {
+  animation: cataroFadeUp 420ms var(--cataro-ease) both;
+}
+
+/* Modal fotográfico nativo */
+
+.cataro-photo-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(92vw, 540px);
+  max-width: none;
+  max-height: 92vh;
+  overflow: auto;
+  border: 1px solid rgb(253 253 253 / 20%);
+  border-radius: 24px;
+  background: #000000;
+  color: #FDFDFD;
+
+  animation: cataroDialogIn 300ms var(--cataro-ease) both;
+}
+
+.cataro-photo-dialog::backdrop {
+  background: rgb(0 0 0 / 82%);
+  backdrop-filter: blur(5px);
+  animation: cataroBackdropIn 300ms ease both;
+}
+
+@keyframes cataroDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cataroBackdropIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.cataro-photo-dialog.is-closing {
+  animation: cataroDialogOut 200ms ease both;
+}
+
+.cataro-photo-dialog.is-closing::backdrop {
+  animation: cataroBackdropOut 200ms ease both;
+}
+
+@keyframes cataroDialogOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes cataroBackdropOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.cataro-modal-image {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #CFCFCF;
+}
+
+/* Llegada al Modelador 3D */
+
+#configurador-3d-bolsos {
+  scroll-margin-top: 16px;
+}
+
+#configurador-3d-bolsos.cataro-3d-arrived {
+  animation: cataro3DArrival 1600ms var(--cataro-ease);
+}
+
+@keyframes cataro3DArrival {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 0 rgb(253 253 253 / 0%);
+  }
+
+  22% {
+    box-shadow: inset 0 0 0 3px rgb(253 253 253 / 85%);
+  }
+
+  60% {
+    box-shadow: inset 0 0 0 2px rgb(253 253 253 / 35%);
+  }
+}
+
+.cataro-3d-feedback {
+  position: fixed;
+  right: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40;
+  max-width: min(340px, calc(100vw - 40px));
+  padding: 14px 20px;
+  border: 1px solid rgb(253 253 253 / 25%);
+  border-radius: 18px;
+  background: #000000;
+  color: #FDFDFD;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 25%);
+  pointer-events: none;
+
+  animation: cataroFeedback 1800ms var(--cataro-ease) both;
+}
+
+@keyframes cataroFeedback {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  15%,
+  75% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Accesibilidad de movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal].reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cataro-product-card:hover,
+  .cataro-product-card:hover .cataro-product-image img,
+  .cataro-lookbook-button:hover,
+  .cataro-lookbook-button:hover img,
+  .cataro-pill:hover {
+    transform: none;
+  }
+}
